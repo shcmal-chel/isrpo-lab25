@@ -141,19 +141,19 @@ import {greet, add, PI} from "./utils.js";
 // console.log(Math.cube(5));
 // console.log(Math.E);
 
-console.log("Промисы");
-const simplePromise = new Promise((resolve, reject) => {
-    const success = true;
-    if (success) {
-        resolve("Операция выполнена успешно!");
-    } else {
-        reject("Произошла ошибка!");
-    }
-});
+// console.log("Промисы");
+// const simplePromise = new Promise((resolve, reject) => {
+//     const success = true;
+//     if (success) {
+//         resolve("Операция выполнена успешно!");
+//     } else {
+//         reject("Произошла ошибка!");
+//     }
+// });
 
-simplePromise
-  .then((result) => console.log("Результат:", result))
-  .catch((error) => console.log("Ошибка:", error));
+// simplePromise
+//   .then((result) => console.log("Результат:", result))
+//   .catch((error) => console.log("Ошибка:", error));
 
 function delay(ms) {
     return new Promise((resolve) => {
@@ -163,49 +163,129 @@ function delay(ms) {
     });
 }
 
-delay(1000)
-  .then((message) => console.log(message));
+// delay(1000)
+//   .then((message) => console.log(message));
 
-function fetchUserData(userId) {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            if (userId > 0) {
-                resolve({
-                    id: userId,
-                    name: "Иван Иванов",
-                    email: "ivan@gmail.com",
-                });
-            } else {
-                reject("Неверный ID пользователя");
-            }
-        }, 1500);
-    });
-}
+// function fetchUserData(userId) {
+//     return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             if (userId > 0) {
+//                 resolve({
+//                     id: userId,
+//                     name: "Иван Иванов",
+//                     email: "ivan@gmail.com",
+//                 });
+//             } else {
+//                 reject("Неверный ID пользователя");
+//             }
+//         }, 1500);
+//     });
+// }
 
-fetchUserData(1)
-  .then((user) => console.log("Пользователь:", user))
-  .catch((error) => console.log("Ошибка:", error));
+// fetchUserData(1)
+//   .then((user) => console.log("Пользователь:", user))
+//   .catch((error) => console.log("Ошибка:", error));
 
-function step1() {
-    return new Promise((resolve) => {
-        setTimeout(() => resolve("Шаг 1 завершен"), 500);
-    });
-}
+// function step1() {
+//     return new Promise((resolve) => {
+//         setTimeout(() => resolve("Шаг 1 завершен"), 500);
+//     });
+// }
 
-function step2(previousResult) {
-    return new Promise((resolve) => {
-        setTimeout(() => resolve(`${previousResult} -> Шаг 2 завершен`), 500);
-    });
-}
+// function step2(previousResult) {
+//     return new Promise((resolve) => {
+//         setTimeout(() => resolve(`${previousResult} -> Шаг 2 завершен`), 500);
+//     });
+// }
 
-function step3(previousResult) {
-    return new Promise((resolve) => {
-        setTimeout(() => resolve(`${previousResult} -> Шаг 3 завершен`), 500);
-    });
-}
+// function step3(previousResult) {
+//     return new Promise((resolve) => {
+//         setTimeout(() => resolve(`${previousResult} -> Шаг 3 завершен`), 500);
+//     });
+// }
 
-step1()
-  .then((result1) => step2(result1))
-  .then((result2) => step3(result2))
-  .then((finalResult) => console.log("Финальный результат:", finalResult))
-  .catch((error) => console.log("Ошибка в цепочке:", error));
+// step1()
+//   .then((result1) => step2(result1))
+//   .then((result2) => step3(result2))
+//   .then((finalResult) => console.log("Финальный результат:", finalResult))
+//   .catch((error) => console.log("Ошибка в цепочке:", error));
+
+// console.log("Async/Await");
+
+// async function greet() {
+//     return "Привет!";
+// }
+
+// greet().then((message) => console.log(message));
+
+// function getWeather() {
+//     return new Promise((resolve) => {
+//         setTimeout(() => {
+//             resolve({ temp: 22, condition: "Солнечно"});
+//         }, 1000);
+//     });
+// }
+
+// async function showWeather() {
+//     console.log("Загрузка погоды...");
+//     const weather = await getWeather();
+//     console.log(`Температура: ${weather.temp}℃, ${weather.condition}`);
+// }
+
+// showWeather();
+
+// async function fetchData(shouldFail) {
+//     return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             if(shouldFail) {
+//                 reject("Ошибка при загрузку данных");
+//             } else {
+//                 resolve({ data: "Важные данные"});
+//             }
+//         }, 800);
+//     })
+// }
+
+// async function getData() {
+//     try {
+//         const result = await fetchData(false);
+//         console.log("Успешно:",result.data);
+
+//         const failedResult = await fetchData(true);
+//         console,log("Это не выполнится");
+//     } catch (error) {
+//         console.log("Поймана ошибка:", error);
+//     }
+// }
+
+// getData();
+
+// async function cookDinner() {
+//     console.log("Начинаем готовить...");
+
+//     const pasta = await delay(1000).then(() => "Паста готова");
+//     console.log(pasta);
+
+//     const sauce = await delay(500).then(() => "Соус готов");
+//     console.log(sauce);
+
+//     const salad = await delay(700).then(() => "Салат готов");
+//     console.log(salad);
+// }
+
+// cookDinner().then((result) => console.log(result));
+
+// async function cookDinnerFast() {
+//     console.log("Готовим все одновременно...");
+
+//     const [pasta, sauce, salad] = await Promise.all([
+//         delay(1000).then(() => "Паста готова"),
+//         delay(500).then(() => "Соус готов"),
+//         delay(700).then(() => "Салат готов"),
+//     ]);
+
+//     console.log(pasta, sauce, salad);
+//     return "Ужин готов быстрее!";
+// }
+
+// cookDinnerFast().then((result) => console.log(result));
