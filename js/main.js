@@ -455,3 +455,56 @@ function delay(ms) {
 // const emptyResponse = {};
 // const defaultLanguage = emptyResponse?.data?.user?.profile?.settings?.language ?? "en";
 // console.log("Язык по умолчанию:", defaultLanguage);
+
+// Курсы валют (базовый курс к USD)
+const exchangeRates = {
+    USD: 1,
+    EUR: 0.92,
+    RUB: 88.5,
+    GBP: 0.79,
+    CNY: 7.23,
+    JPY: 150.2
+};
+
+function convertCurrency(amount, fromCurrency, toCurrency) {
+    const amountInUSD = amount / exchangeRates[fromCurrency];
+    const result = amountInUSD * exchangeRates[toCurrency];
+    return result.toFixed(2);
+}
+
+async function currencyConverter() {
+    const readline = require('readline').createInterface({
+        input: process.stdin,
+        output: process.stdout
+    });
+
+    const question = (query) => new Promise(resolve => {
+        readline.question(query, resolve);
+    });
+
+    try {
+        console.log("\n=== Конвертер валют ===\n");
+        console.log("Доступные валюты: USD, EUR, RUB, GBP, CNY, JPY\n");
+        
+        const amount = await question("Введите сумму: ");
+        const fromCurrency = await question("Из валюты (USD, EUR, RUB, GBP, CNY, JPY): ");
+        const toCurrency = await question("В валюту (USD, EUR, RUB, GBP, CNY, JPY): ");
+        
+        
+        const result = convertCurrency(
+            parseFloat(amount), 
+            fromCurrency.toUpperCase(), 
+            toCurrency.toUpperCase()
+        );
+        
+        console.log("\n=== Результат конвертации ===");
+        console.log(`${amount} ${fromCurrency.toUpperCase()} = ${result} ${toCurrency.toUpperCase()}`);
+        
+    } catch (error) {
+        console.log("Ошибка:", error.message);
+    } finally {
+        readline.close();
+    }
+}
+
+currencyConverter();
